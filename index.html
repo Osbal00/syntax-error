@@ -1,0 +1,187 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SYNTAX ERROR | Juego de terror y tipeo</title>
+<style>
+  :root {
+    --bg: #0a0a0c;
+    --panel: #131316;
+    --line: #26262c;
+    --text: #ececec;
+    --muted: #9a9aa2;
+    --accent: #cc1f1a;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: "Segoe UI", system-ui, Arial, sans-serif;
+    line-height: 1.6;
+  }
+  header {
+    text-align: center;
+    padding: 56px 20px 36px;
+    border-bottom: 1px solid var(--line);
+    background: radial-gradient(ellipse at top, #2a0807 0%, var(--bg) 70%);
+  }
+  header h1 {
+    margin: 0;
+    font-size: clamp(2.4rem, 8vw, 4.6rem);
+    letter-spacing: 0.08em;
+    color: var(--accent);
+  }
+  header p { margin: 8px 0 0; color: var(--muted); font-size: 1.15rem; font-style: italic; }
+  main { max-width: 1040px; margin: 0 auto; padding: 0 20px 40px; }
+  section { margin-top: 48px; }
+  h2 {
+    margin: 0 0 16px;
+    font-size: 1.5rem;
+    border-left: 4px solid var(--accent);
+    padding-left: 12px;
+  }
+  .panel {
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 20px;
+  }
+  .game-frame {
+    width: 100%;
+    max-width: 960px;
+    aspect-ratio: 960 / 600;
+    margin: 0 auto;
+    background: #000;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    overflow: hidden;
+  }
+  .game-frame iframe { width: 100%; height: 100%; border: 0; display: block; }
+  .actions { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; margin-top: 14px; }
+  .btn {
+    display: inline-block;
+    padding: 10px 22px;
+    background: var(--accent);
+    color: #fff;
+    border: 0;
+    border-radius: 8px;
+    font-size: 1rem;
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+  }
+  .btn.secondary { background: transparent; border: 1px solid var(--accent); color: var(--text); }
+  .btn:hover { filter: brightness(1.15); }
+  .controls { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; margin-top: 18px; }
+  .controls div { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 12px 14px; }
+  .controls strong { color: var(--accent); }
+  video { width: 100%; max-width: 960px; display: block; margin: 0 auto; border-radius: 10px; background: #000; }
+  ul { padding-left: 20px; }
+  .note { color: var(--muted); font-size: 0.95rem; text-align: center; margin-top: 10px; }
+  footer { text-align: center; color: var(--muted); padding: 30px 20px 50px; border-top: 1px solid var(--line); font-size: 0.95rem; }
+</style>
+</head>
+<body>
+ 
+<header>
+<h1>SYNTAX ERROR</h1>
+<p>Escribe o muere</p>
+</header>
+ 
+<main>
+ 
+  <section id="jugar">
+<h2>Juega ahora</h2>
+<div class="game-frame" id="gameFrame">
+<iframe id="gameIframe" src="juego/index.html" title="SYNTAX ERROR" allow="fullscreen; autoplay" allowfullscreen></iframe>
+</div>
+<div class="actions">
+<button class="btn" id="fullscreenBtn" type="button">Pantalla completa</button>
+<a class="btn secondary" href="juego/index.html" target="_blank" rel="noopener">Abrir en una pestaña nueva</a>
+</div>
+<p class="note">Haz clic dentro del juego para que reciba el teclado. Requiere un navegador de escritorio (Chrome, Edge o Firefox) y teclado.</p>
+ 
+    <div class="controls">
+<div><strong>Teclear:</strong> escribe la palabra del zombi marcado con la flecha roja.</div>
+<div><strong>Disparo:</strong> cada letra correcta lanza un rayo; al completar la palabra, el zombi cae.</div>
+<div><strong>Vida:</strong> los zombis te golpean al llegar. Tu vida baja de 100 a 0.</div>
+<div><strong>Teclas:</strong> R reinicia al terminar. Esc vuelve al menú.</div>
+</div>
+</section>
+ 
+  <section id="trailer">
+<h2>Tráiler</h2>
+<video controls preload="metadata">
+<source src="trailer.mp4" type="video/mp4">
+      Tu navegador no puede reproducir este video.
+</video>
+</section>
+ 
+  <section id="gdd">
+<h2>Documento de diseño (GDD)</h2>
+<div class="panel">
+<p>Descarga el documento de diseño completo del juego: concepto, mecánicas, arte, niveles y recursos utilizados.</p>
+<a class="btn" href="GDD.pdf" download>Descargar GDD (PDF)</a>
+</div>
+</section>
+ 
+  <section id="acerca">
+<h2>Sobre el juego</h2>
+<div class="panel">
+<p>
+        Eres un programador atrapado en <strong>Syntax Error</strong>, una simulación corrupta donde los procesos
+        muertos (zombis) acechan. La única salida es llegar a la sala del servidor al final del recorrido y
+        accionar el interruptor de cierre, tecleando el comando de salida de tu lenguaje. El <em>Proceso Padre</em>,
+        un jefe de varias fases, protege el camino.
+</p>
+<ul>
+<li>Shooter sobre rieles al estilo <em>The Typing of the Dead</em>: la cámara avanza sola y se detiene en cada oleada.</li>
+<li>Palabras de programación en 4 lenguajes a elegir: C#, Python, MongoDB y Laravel.</li>
+<li>Enemigos con inteligencia artificial (NavMesh), jefe de tres fases y objetivo final.</li>
+<li>Hecho con Unity 6 y publicado en WebGL.</li>
+</ul>
+</div>
+</section>
+ 
+  <section id="creditos">
+<h2>Equipo y créditos</h2>
+<div class="panel">
+<p><strong>Materia:</strong> Game Development &middot; <strong>Docente:</strong> Marco Antonio Avendaño Ajata</p>
+<p><strong>Equipo:</strong> José Gabriel Arroyo Santos y Americo Oswaldo Ramirez Rocha</p>
+<p><strong>Recursos de terceros:</strong></p>
+<ul>
+<li>Mapa: Abandoned Fabric, creado por Americo Ramirez</li>
+<li>Modelo de enemigos: mixamo, gratis</li>
+<li>Música y efectos de sonido: freesound, gratis</li>
+<li>Arte propio: Jefe Final del juego</li>
+</ul>
+</div>
+</section>
+ 
+</main>
+ 
+<footer>
+  SYNTAX ERROR &middot; Game Development &middot; 2026
+</footer>
+ 
+<script>
+  var frame = document.getElementById("gameFrame");
+  var button = document.getElementById("fullscreenBtn");
+ 
+  button.addEventListener("click", function () {
+    if (frame.requestFullscreen) frame.requestFullscreen();
+    else if (frame.webkitRequestFullscreen) frame.webkitRequestFullscreen();
+  });
+ 
+  // Al hacer clic en el juego, el teclado queda dentro de él.
+  frame.addEventListener("click", function () {
+    document.getElementById("gameIframe").focus();
+  });
+</script>
+ 
+</body>
+</html>
+ 
