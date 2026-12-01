@@ -1,187 +1,510 @@
-
 <!DOCTYPE html>
 <html lang="es">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>SYNTAX ERROR | Juego de terror y tipeo</title>
-<style>
-  :root {
-    --bg: #0a0a0c;
-    --panel: #131316;
-    --line: #26262c;
-    --text: #ececec;
-    --muted: #9a9aa2;
-    --accent: #cc1f1a;
-  }
-  * { box-sizing: border-box; }
-  body {
-    margin: 0;
-    background: var(--bg);
-    color: var(--text);
-    font-family: "Segoe UI", system-ui, Arial, sans-serif;
-    line-height: 1.6;
-  }
-  header {
-    text-align: center;
-    padding: 56px 20px 36px;
-    border-bottom: 1px solid var(--line);
-    background: radial-gradient(ellipse at top, #2a0807 0%, var(--bg) 70%);
-  }
-  header h1 {
-    margin: 0;
-    font-size: clamp(2.4rem, 8vw, 4.6rem);
-    letter-spacing: 0.08em;
-    color: var(--accent);
-  }
-  header p { margin: 8px 0 0; color: var(--muted); font-size: 1.15rem; font-style: italic; }
-  main { max-width: 1040px; margin: 0 auto; padding: 0 20px 40px; }
-  section { margin-top: 48px; }
-  h2 {
-    margin: 0 0 16px;
-    font-size: 1.5rem;
-    border-left: 4px solid var(--accent);
-    padding-left: 12px;
-  }
-  .panel {
-    background: var(--panel);
-    border: 1px solid var(--line);
-    border-radius: 10px;
-    padding: 20px;
-  }
-  .game-frame {
-    width: 100%;
-    max-width: 960px;
-    aspect-ratio: 960 / 600;
-    margin: 0 auto;
-    background: #000;
-    border: 1px solid var(--line);
-    border-radius: 10px;
-    overflow: hidden;
-  }
-  .game-frame iframe { width: 100%; height: 100%; border: 0; display: block; }
-  .actions { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; margin-top: 14px; }
-  .btn {
-    display: inline-block;
-    padding: 10px 22px;
-    background: var(--accent);
-    color: #fff;
-    border: 0;
-    border-radius: 8px;
-    font-size: 1rem;
-    font-weight: 600;
-    text-decoration: none;
-    cursor: pointer;
-  }
-  .btn.secondary { background: transparent; border: 1px solid var(--accent); color: var(--text); }
-  .btn:hover { filter: brightness(1.15); }
-  .controls { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; margin-top: 18px; }
-  .controls div { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 12px 14px; }
-  .controls strong { color: var(--accent); }
-  video { width: 100%; max-width: 960px; display: block; margin: 0 auto; border-radius: 10px; background: #000; }
-  ul { padding-left: 20px; }
-  .note { color: var(--muted); font-size: 0.95rem; text-align: center; margin-top: 10px; }
-  footer { text-align: center; color: var(--muted); padding: 30px 20px 50px; border-top: 1px solid var(--line); font-size: 0.95rem; }
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SYNTAX ERROR | Juego de Terror y Tipeo</title>
+  <style>
+    :root {
+      --bg: #08080a;
+      --bg-panel: #121216;
+      --bg-card: #18181f;
+      --line: #282832;
+      --text: #ececef;
+      --muted: #9a9aa6;
+      --accent: #cc1f1a;
+      --accent-glow: rgba(204, 31, 26, 0.35);
+      --terminal: #e63946;
+    }
+
+    * { box-sizing: border-box; scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+      line-height: 1.6;
+    }
+
+    /* Barra de navegación fija */
+    nav {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      background: rgba(8, 8, 10, 0.94);
+      backdrop-filter: blur(8px);
+      padding: 14px 6%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      z-index: 1000;
+      border-bottom: 2px solid var(--accent);
+    }
+
+    .logo {
+      font-family: "Consolas", "Courier New", monospace;
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: var(--accent);
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+
+    .logo span { color: var(--text); }
+
+    .menu { display: flex; flex-wrap: wrap; gap: 18px; }
+    .menu a {
+      color: var(--muted);
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.95rem;
+      transition: color 0.25s;
+    }
+    .menu a:hover { color: var(--text); }
+
+    /* Secciones */
+    section {
+      padding: 96px 8% 72px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .container { max-width: 1080px; margin: 0 auto; }
+
+    h2 {
+      font-size: clamp(1.6rem, 3vw, 2.2rem);
+      color: #fff;
+      margin: 0 0 24px;
+      border-left: 5px solid var(--accent);
+      padding-left: 16px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    /* Hero / Inicio */
+    #inicio {
+      text-align: center;
+      padding-top: 140px;
+      padding-bottom: 90px;
+      background:
+        radial-gradient(ellipse at top, rgba(204, 31, 26, 0.22) 0%, transparent 65%),
+        linear-gradient(180deg, #100809 0%, var(--bg) 100%);
+    }
+
+    .etiqueta {
+      display: inline-block;
+      background: rgba(204, 31, 26, 0.16);
+      color: #ff5c57;
+      border: 1px solid var(--accent);
+      padding: 6px 18px;
+      border-radius: 999px;
+      font-family: "Consolas", monospace;
+      font-size: 0.85rem;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+
+    .titulo-juego {
+      font-family: "Consolas", "Courier New", monospace;
+      font-size: clamp(2.8rem, 8vw, 5.2rem);
+      margin: 20px 0 8px;
+      color: #fff;
+      letter-spacing: 0.08em;
+      text-shadow: 0 0 28px var(--accent-glow);
+    }
+
+    .subtitulo {
+      font-size: 1.25rem;
+      color: var(--accent);
+      font-style: italic;
+      font-weight: 600;
+      margin: 0 0 20px;
+      letter-spacing: 1px;
+    }
+
+    .sintesis {
+      font-size: 1.1rem;
+      max-width: 760px;
+      margin: 0 auto 36px;
+      color: var(--muted);
+    }
+
+    .botones {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 16px;
+      margin-bottom: 48px;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 13px 30px;
+      background: var(--accent);
+      color: #fff;
+      border: 2px solid var(--accent);
+      border-radius: 6px;
+      font-size: 1rem;
+      font-weight: 700;
+      text-decoration: none;
+      cursor: pointer;
+      transition: transform 0.2s, box-shadow 0.2s, background 0.2s;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px var(--accent-glow);
+    }
+
+    .btn.secondary {
+      background: transparent;
+      color: var(--text);
+      border: 2px solid var(--line);
+    }
+
+    .btn.secondary:hover {
+      border-color: var(--accent);
+      color: #fff;
+    }
+
+    /* Tarjetas rápidas */
+    .grid-datos {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 18px;
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    .tarjeta {
+      background: var(--bg-card);
+      padding: 22px 18px;
+      border-radius: 10px;
+      text-align: center;
+      border: 1px solid var(--line);
+      border-top: 3px solid var(--accent);
+    }
+
+    .tarjeta h3 {
+      margin: 0 0 8px;
+      color: var(--muted);
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .tarjeta .dato {
+      font-family: "Consolas", monospace;
+      font-size: 1.65rem;
+      font-weight: 700;
+      color: #fff;
+    }
+
+    /* Contenedor del Juego */
+    .game-frame {
+      width: 100%;
+      max-width: 1000px;
+      aspect-ratio: 16 / 9;
+      margin: 0 auto;
+      background: #000;
+      border: 2px solid var(--line);
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 0 12px 36px rgba(0, 0, 0, 0.75);
+    }
+
+    .game-frame iframe {
+      width: 100%;
+      height: 100%;
+      border: 0;
+      display: block;
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      justify-content: center;
+      margin-top: 18px;
+    }
+
+    .note {
+      color: var(--muted);
+      font-size: 0.92rem;
+      text-align: center;
+      margin-top: 12px;
+    }
+
+    /* Controles y Mecánicas */
+    .grid-cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 18px;
+      margin-top: 24px;
+    }
+
+    .card {
+      background: var(--bg-panel);
+      border: 1px solid var(--line);
+      border-left: 4px solid var(--accent);
+      border-radius: 8px;
+      padding: 18px 20px;
+    }
+
+    .card h4 {
+      margin: 0 0 8px;
+      color: #fff;
+      font-size: 1.05rem;
+      font-family: "Consolas", monospace;
+    }
+
+    .card p { margin: 0; color: var(--muted); font-size: 0.95rem; }
+
+    /* Paneles de texto */
+    .panel {
+      background: var(--bg-panel);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 28px;
+    }
+
+    .panel p { color: #d0d0d8; margin-top: 0; }
+    .panel ul { padding-left: 20px; color: #d0d0d8; margin-bottom: 0; }
+    .panel li { margin-bottom: 8px; }
+
+    /* Badges de lenguajes */
+    .lenguajes {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin: 18px 0 6px;
+    }
+
+    .badge-lang {
+      font-family: "Consolas", monospace;
+      background: #1c1c24;
+      border: 1px solid var(--line);
+      color: #fff;
+      padding: 6px 14px;
+      border-radius: 6px;
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+
+    /* Video */
+    video {
+      width: 100%;
+      max-width: 960px;
+      display: block;
+      margin: 0 auto;
+      border-radius: 10px;
+      border: 1px solid var(--line);
+      background: #000;
+    }
+
+    /* Footer */
+    footer {
+      text-align: center;
+      color: var(--muted);
+      padding: 36px 20px;
+      font-size: 0.95rem;
+      background: #050507;
+    }
+
+    @media (max-width: 720px) {
+      nav { padding: 12px 5%; flex-direction: column; gap: 10px; }
+      section { padding: 80px 5% 56px; }
+      #inicio { padding-top: 150px; }
+    }
+  </style>
 </head>
 <body>
- 
-<header>
-<h1>SYNTAX ERROR</h1>
-<p>Escribe o muere</p>
-</header>
- 
-<main>
- 
+
+  <!-- Navegación -->
+  <nav>
+    <div class="logo">SYNTAX<span>_ERROR</span></div>
+    <div class="menu">
+      <a href="#inicio">Inicio</a>
+      <a href="#jugar">Jugar</a>
+      <a href="#mecanicas">Mecánicas</a>
+      <a href="#trailer">Tráiler</a>
+      <a href="#acerca">Historia</a>
+      <a href="#gdd">GDD</a>
+      <a href="#creditos">Créditos</a>
+    </div>
+  </nav>
+
+  <!-- Inicio -->
+  <section id="inicio">
+    <div class="container">
+      <span class="etiqueta">RAIL SHOOTER DE TERROR &amp; TIPEO · UNITY 6</span>
+      <h1 class="titulo-juego">SYNTAX ERROR</h1>
+      <p class="subtitulo">&gt;_ Escribe o muere</p>
+      <p class="sintesis">
+        Atrapado en una simulación corrupta infestada de procesos muertos. Teclea comandos de programación con precisión para sobrevivir a las oleadas, derrotar al Proceso Padre y apagar el servidor.
+      </p>
+
+      <div class="botones">
+        <a href="#jugar" class="btn">JUGAR AHORA EN EL NAVEGADOR</a>
+        <a href="#trailer" class="btn secondary">VER TRÁILER</a>
+      </div>
+
+      <div class="grid-datos">
+        <div class="tarjeta">
+          <h3>Lenguajes</h3>
+          <div class="dato">4 Modos</div>
+        </div>
+        <div class="tarjeta">
+          <h3>Jefe Final</h3>
+          <div class="dato">3 Fases</div>
+        </div>
+        <div class="tarjeta">
+          <h3>Salud Base</h3>
+          <div class="dato">100 HP</div>
+        </div>
+        <div class="tarjeta">
+          <h3>Motor</h3>
+          <div class="dato">Unity 6 WebGL</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Jugar -->
   <section id="jugar">
-<h2>Juega ahora</h2>
-<div class="game-frame" id="gameFrame">
-<iframe id="gameIframe" src="juego/index.html" title="SYNTAX ERROR" allow="fullscreen; autoplay" allowfullscreen></iframe>
-</div>
-<div class="actions">
-<button class="btn" id="fullscreenBtn" type="button">Pantalla completa</button>
-<a class="btn secondary" href="juego/index.html" target="_blank" rel="noopener">Abrir en una pestaña nueva</a>
-</div>
-<p class="note">Haz clic dentro del juego para que reciba el teclado. Requiere un navegador de escritorio (Chrome, Edge o Firefox) y teclado.</p>
- 
-    <div class="controls">
-<div><strong>Teclear:</strong> escribe la palabra del zombi marcado con la flecha roja.</div>
-<div><strong>Disparo:</strong> cada letra correcta lanza un rayo; al completar la palabra, el zombi cae.</div>
-<div><strong>Vida:</strong> los zombis te golpean al llegar. Tu vida baja de 100 a 0.</div>
-<div><strong>Teclas:</strong> R reinicia al terminar. Esc vuelve al menú.</div>
-</div>
-</section>
- 
+    <div class="container">
+      <h2>Juega ahora</h2>
+      <div class="game-frame" id="gameFrame">
+        <iframe
+          id="gameIframe"
+          src="juego/index.html"
+          title="SYNTAX ERROR"
+          allow="fullscreen; autoplay"
+          scrolling="no"
+          allowfullscreen>
+        </iframe>
+      </div>
+
+      <div class="actions">
+        <button class="btn" id="fullscreenBtn" type="button">Pantalla completa</button>
+        <a class="btn secondary" href="juego/index.html" target="_blank" rel="noopener">Abrir en pestaña nueva</a>
+      </div>
+      <p class="note">Haz clic dentro del juego para activar el teclado. Recomendado en escritorio (Chrome, Edge o Firefox).</p>
+    </div>
+  </section>
+
+  <!-- Mecánicas y Controles -->
+  <section id="mecanicas">
+    <div class="container">
+      <h2>Mecánicas y Controles</h2>
+      <div class="grid-cards">
+        <div class="card">
+          <h4>[TECLEAR] Objetivo</h4>
+          <p>Escribe exactamente la palabra sobre el zombi marcado con la flecha roja para fijar el ataque.</p>
+        </div>
+        <div class="card">
+          <h4>[DISPARO] Rayo de Código</h4>
+          <p>Cada letra correcta dispara un rayo eléctrico; al completar la palabra, el proceso muerto cae eliminado.</p>
+        </div>
+        <div class="card">
+          <h4>[VIDA] 100 a 0 HP</h4>
+          <p>Los enemigos avanzan con NavMesh y te golpean al alcanzarte. Si tu salud llega a 0, el sistema colapsa.</p>
+        </div>
+        <div class="card">
+          <h4>[R / ESC] Atajos</h4>
+          <p>Pulsa <strong>R</strong> para reiniciar al terminar la partida y <strong>Esc</strong> para regresar al menú principal.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Tráiler -->
   <section id="trailer">
-<h2>Tráiler</h2>
-<video controls preload="metadata">
-<source src="trailer.mp4" type="video/mp4">
-      Tu navegador no puede reproducir este video.
-</video>
-</section>
- 
-  <section id="gdd">
-<h2>Documento de diseño (GDD)</h2>
-<div class="panel">
-<p>Descarga el documento de diseño completo del juego: concepto, mecánicas, arte, niveles y recursos utilizados.</p>
-<a class="btn" href="GDD.pdf" download>Descargar GDD (PDF)</a>
-</div>
-</section>
- 
+    <div class="container">
+      <h2>Tráiler Oficial</h2>
+      <video controls preload="metadata">
+        <source src="trailer.mp4" type="video/mp4">
+        Tu navegador no puede reproducir este video.
+      </video>
+    </div>
+  </section>
+
+  <!-- Historia y Características -->
   <section id="acerca">
-<h2>Sobre el juego</h2>
-<div class="panel">
-<p>
-        Eres un programador atrapado en <strong>Syntax Error</strong>, una simulación corrupta donde los procesos
-        muertos (zombis) acechan. La única salida es llegar a la sala del servidor al final del recorrido y
-        accionar el interruptor de cierre, tecleando el comando de salida de tu lenguaje. El <em>Proceso Padre</em>,
-        un jefe de varias fases, protege el camino.
-</p>
-<ul>
-<li>Shooter sobre rieles al estilo <em>The Typing of the Dead</em>: la cámara avanza sola y se detiene en cada oleada.</li>
-<li>Palabras de programación en 4 lenguajes a elegir: C#, Python, MongoDB y Laravel.</li>
-<li>Enemigos con inteligencia artificial (NavMesh), jefe de tres fases y objetivo final.</li>
-<li>Hecho con Unity 6 y publicado en WebGL.</li>
-</ul>
-</div>
-</section>
- 
+    <div class="container">
+      <h2>Sobre el juego</h2>
+      <div class="panel">
+        <p>
+          Eres un programador atrapado en <strong>Syntax Error</strong>, una simulación corrupta donde los procesos
+          muertos (zombis) acechan. La única salida es llegar a la sala del servidor al final del recorrido y
+          accionar el interruptor de cierre, tecleando el comando de salida de tu lenguaje. El <em>Proceso Padre</em>,
+          un jefe de varias fases, protege el camino.
+        </p>
+        <ul>
+          <li><strong>Estilo clásico renovado:</strong> Shooter sobre rieles inspirado en <em>The Typing of the Dead</em>; la cámara avanza automáticamente y se detiene en cada oleada.</li>
+          <li><strong>Inteligencia Artificial:</strong> Enemigos con navegación NavMesh, comportamiento agresivo y un jefe final de tres fases.</li>
+          <li><strong>Desarrollo:</strong> Construido en Unity 6 y compilado para WebGL.</li>
+        </ul>
+        <div class="lenguajes">
+          <span class="badge-lang">C#</span>
+          <span class="badge-lang">Python</span>
+          <span class="badge-lang">MongoDB</span>
+          <span class="badge-lang">Laravel</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- GDD -->
+  <section id="gdd">
+    <div class="container">
+      <h2>Documento de Diseño (GDD)</h2>
+      <div class="panel" style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 20px;">
+        <p style="margin: 0; max-width: 680px;">
+          Descarga el documento de diseño completo del proyecto: concepto, mecánicas de tipeo, arte, diseño de niveles y recursos utilizados.
+        </p>
+        <a class="btn" href="GDD.pdf" download>Descargar GDD (PDF)</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Créditos -->
   <section id="creditos">
-<h2>Equipo y créditos</h2>
-<div class="panel">
-<p><strong>Materia:</strong> Game Development &middot; <strong>Docente:</strong> Marco Antonio Avendaño Ajata</p>
-<p><strong>Equipo:</strong> José Gabriel Arroyo Santos y Americo Oswaldo Ramirez Rocha</p>
-<p><strong>Recursos de terceros:</strong></p>
-<ul>
-<li>Mapa: Abandoned Fabric, creado por Americo Ramirez</li>
-<li>Modelo de enemigos: mixamo, gratis</li>
-<li>Música y efectos de sonido: freesound, gratis</li>
-<li>Arte propio: Jefe Final del juego</li>
-</ul>
-</div>
-</section>
- 
-</main>
- 
-<footer>
-  SYNTAX ERROR &middot; Game Development &middot; 2026
-</footer>
- 
-<script>
-  var frame = document.getElementById("gameFrame");
-  var button = document.getElementById("fullscreenBtn");
- 
-  button.addEventListener("click", function () {
-    if (frame.requestFullscreen) frame.requestFullscreen();
-    else if (frame.webkitRequestFullscreen) frame.webkitRequestFullscreen();
-  });
- 
-  // Al hacer clic en el juego, el teclado queda dentro de él.
-  frame.addEventListener("click", function () {
-    document.getElementById("gameIframe").focus();
-  });
-</script>
- 
+    <div class="container">
+      <h2>Equipo y Créditos</h2>
+      <div class="panel">
+        <p><strong>Materia:</strong> Game Development &middot; <strong>Docente:</strong> Marco Antonio Avendaño Ajata</p>
+        <p><strong>Equipo de desarrollo:</strong> José Gabriel Arroyo Santos y Americo Oswaldo Ramirez Rocha</p>
+        <p><strong>Recursos y arte:</strong></p>
+        <ul>
+          <li><strong>Mapa:</strong> Abandoned Fabric, creado por Americo Ramirez.</li>
+          <li><strong>Arte propio:</strong> Jefe Final del juego (Proceso Padre).</li>
+          <li><strong>Modelos de enemigos:</strong> Mixamo (licencia gratuita).</li>
+          <li><strong>Música y efectos de sonido:</strong> Freesound (licencia gratuita).</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    SYNTAX ERROR &middot; Game Development &middot; 2026
+  </footer>
+
+  <script>
+    const frame = document.getElementById("gameFrame");
+    const iframe = document.getElementById("gameIframe");
+    const button = document.getElementById("fullscreenBtn");
+
+    button.addEventListener("click", function () {
+      if (frame.requestFullscreen) frame.requestFullscreen();
+      else if (frame.webkitRequestFullscreen) frame.webkitRequestFullscreen();
+    });
+
+    frame.addEventListener("click", function () {
+      iframe.focus();
+    });
+  </script>
+
 </body>
 </html>
- 

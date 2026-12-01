@@ -6,6 +6,44 @@
     <title>Unity Web Player | SyntaxError</title>
     <link rel="shortcut icon" href="TemplateData/favicon.ico">
     <link rel="stylesheet" href="TemplateData/style.css">
+
+    <style>
+      #unity-container,
+  #unity-fullscreen-container {
+    width: 100% !important;
+    height: 100% !important;
+    position: fixed !important;
+    top: 0 !important;
+    left: 0 !important;
+    transform: none !important;
+  }
+  html, body {
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    background: #000;
+  }
+  #unity-container {
+    width: 100% !important;
+    height: 100% !important;
+    position: fixed !important;
+    top: 0 !important;
+    left: 0 !important;
+    transform: none !important;
+  }
+  #unity-canvas {
+    width: 100% !important;
+    height: 100% !important;
+    display: block;
+  }
+  /* Esto elimina por completo la barra inferior con el logo y la palabra Unity */
+  #unity-footer {
+    display: none !important;
+  }
+</style>
+
   </head>
   <body>
     <div id="unity-container" class="unity-desktop">
@@ -57,12 +95,12 @@
       }
 
       var buildUrl = "Build";
-      var loaderUrl = buildUrl + "/SintaxWeb.loader.js";
+      var loaderUrl = buildUrl + "/sint priub web.loader.js";
       var config = {
         arguments: [],
-        dataUrl: buildUrl + "/SintaxWeb.data",
-        frameworkUrl: buildUrl + "/SintaxWeb.framework.js",
-        codeUrl: buildUrl + "/SintaxWeb.wasm",
+        dataUrl: buildUrl + "/sint priub web.data",
+        frameworkUrl: buildUrl + "/sint priub web.framework.js",
+        codeUrl: buildUrl + "/sint priub web.wasm",
         streamingAssetsUrl: "StreamingAssets",
 
         // If you have a custom web site structure, or want to place multiple Unity build instances on the same page,
@@ -114,9 +152,8 @@
 
 
       } else {
-        // Desktop style: Render the game canvas container in a window that can be maximized to fullscreen:
-        fullscreenContainer.style.width = "960px";
-        fullscreenContainer.style.height = "600px";
+        fullscreenContainer.style.width = "100%";
+        fullscreenContainer.style.height = "100%";
       }
 
 
